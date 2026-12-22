@@ -4,11 +4,11 @@
 const uint8_t PIN_ON = 4, PIN_OFF = 5;   // buttons to GND
 
 static const ha_device::DeviceInfo kDeviceInfo{
-    "xmasbox",              // device name prefix
+    "ChristControl",        // device name prefix
     "Haustuer",             // manufacturer
-    "Xmas Box",             // model
+    "ChristControl",        // model
     "1.0.0",                // software version
-    "XmasBox-Setup",        // setup Wi-Fi name
+    "ChristControl-Setup",  // setup Wi-Fi name
     "homeassistant.local"   // default MQTT broker
 };
 
