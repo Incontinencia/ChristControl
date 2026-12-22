@@ -9,7 +9,7 @@ static const ha_device::DeviceInfo kDeviceInfo{
     "ChristControl",        // model
     "1.0.0",                // software version
     "ChristControl-Setup",  // setup Wi-Fi name
-    "homeassistant.local"   // default MQTT broker
+    "ha.mqtt.home.arpa"   // default MQTT broker
 };
 
 // The framework must be declared BEFORE the entities
