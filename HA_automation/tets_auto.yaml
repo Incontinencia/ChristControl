@@ -1,0 +1,31 @@
+- id: christcontrol_button_on
+  alias: ChristControl - Einschalten
+  description: Schaltet den HA-Toggle ein, wenn der ON-Taster gedrueckt wird.
+  trigger:
+    - platform: device
+      domain: mqtt
+      device_id: REPLACE_WITH_CHRISTCONTROL_DEVICE_ID
+      type: button_short_press
+      subtype: on
+  condition: []
+  action:
+    - service: switch.turn_on
+      target:
+        entity_id: input_boolean.christmas
+  mode: single
+
+- id: christcontrol_button_off
+  alias: ChristControl - Ausschalten
+  description: Schaltet den HA-Toggle aus, wenn der OFF-Taster gedrueckt wird.
+  trigger:
+    - platform: device
+      domain: mqtt
+      device_id: REPLACE_WITH_CHRISTCONTROL_DEVICE_ID
+      type: button_short_press
+      subtype: off
+  condition: []
+  action:
+    - service: switch.turn_off
+      target:
+        entity_id: input_boolean.christmas
+  mode: single

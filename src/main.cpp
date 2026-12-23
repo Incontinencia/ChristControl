@@ -7,13 +7,15 @@ static const ha_device::DeviceInfo kDeviceInfo{
     "ChristControl",        // device name prefix
     "Haustuer",             // manufacturer
     "ChristControl",        // model
-    "1.0.0",                // software version
+    "1.1.0",                // software version
     "ChristControl-Setup",  // setup Wi-Fi name
     "ha.mqtt.home.arpa"   // default MQTT broker
 };
 
 // The framework must be declared BEFORE the entities
 ha_device::Framework framework(kDeviceInfo);
+// These are momentary HA device triggers, not a switch with stored state.
+// Home Assistant receives separate "on" and "off" events and owns the toggle state.
 HADeviceTrigger triggerOn(HADeviceTrigger::ButtonShortPressType, "on");
 HADeviceTrigger triggerOff(HADeviceTrigger::ButtonShortPressType, "off");
 
@@ -49,6 +51,7 @@ void setup() {
   WiFi.mode(WIFI_STA);
   WiFi.setTxPower(WIFI_POWER_8_5dBm);   // helps many SuperMini boards
   framework.begin();
+
 
   // Hold both buttons while switching on to reset all settings
   if (reset) {
